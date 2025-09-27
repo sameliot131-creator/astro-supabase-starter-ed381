@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Bolo - Cardápio Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 25%, #45b7d1 50%, #96ceb4 75%, #ffeaa7 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            min-height: 100vh;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1);
+            background-size: 300% 300%;
+            animation: headerGradient 4s ease infinite;
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 12px 40px rgba(255, 107, 107, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes headerGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            font-weight: 900;
+        }
+
+        .header .subtitle {
+            font-size: 1.4rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: bold;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .info-item {
+            background: linear-gradient(45deg, #ff9a9e, #fecfef, #fecfef);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: left;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.2);
+        }
+
+        .info-item strong {
+            color: #d63384;
+            font-size: 1.1rem;
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(45deg, #25D366, #128C7E, #075E54);
+            background-size: 200% 200%;
+            animation: btnGradient 3s ease infinite;
+            color: white;
+            padding: 18px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 900;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes btnGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        .menu-section {
+            background: linear-gradient(135deg, #a8e6cf, #dcedc1, #ffd3a5, #fd9853);
+            background-size: 400% 400%;
+            animation: sectionGradient 6s ease infinite;
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 35px rgba(255, 155, 158, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.6);
+        }
+
+        @keyframes sectionGradient {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 100% 50%; }
+            50% { background-position: 50% 100%; }
+            75% { background-position: 0% 50%; }
+            100% { background-position: 50% 0%; }
+        }
+
+        .menu-section h2 {
+            color: #d63384;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #ff6b6b;
+            text-shadow: 2px 2px 4px rgba(214, 51, 132, 0.3);
+            font-weight: 900;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .menu-item {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #a8e6cf, #88d8c0);
+            background-size: 300% 300%;
+            animation: itemGradient 4s ease infinite;
+            padding: 18px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 3px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.2);
+        }
+
+        @keyframes itemGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .menu-item:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(255, 107, 107, 0.4);
+            border-color: #ff6b6b;
+            animation-duration: 2s;
+        }
+
+        .menu-item span {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: #d63384;
+            text-shadow: 1px 1px 2px rgba(214, 51, 132, 0.2);
+        }
+
+        .price-note {
+            background: linear-gradient(45deg, #ffeaa7, #fab1a0, #fd79a8);
+            background-size: 200% 200%;
+            animation: priceGradient 3s ease infinite;
+            border: 3px solid #ff6b6b;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: center;
+            font-weight: 900;
+            color: #d63384;
+            font-size: 1.3rem;
+            text-shadow: 1px 1px 2px rgba(214, 51, 132, 0.2);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        @keyframes priceGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #f5576c);
+            background-size: 400% 400%;
+            animation: footerGradient 5s ease infinite;
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(102, 126, 234, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.6);
+        }
+
+        @keyframes footerGradient {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 100% 50%; }
+            50% { background-position: 50% 100%; }
+            75% { background-position: 0% 50%; }
+            100% { background-position: 50% 0%; }
+        }
+
+        .footer .highlight {
+            font-size: 1.4rem;
+            color: white;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer .faith {
+            font-size: 1.3rem;
+            color: white;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .items-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 10px;
+            }
+            
+            .menu-item {
+                padding: 12px;
+            }
+        }
+
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #25D366, #128C7E, #075E54);
+            background-size: 200% 200%;
+            animation: floatingGradient 2s ease infinite;
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border: 3px solid rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes floatingGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .floating-whatsapp:hover {
+            transform: scale(1.2);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.7);
+            animation-duration: 1s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🍰 Big Bolo</h1>
+            <p class="subtitle">Tortas, Doces e Salgados</p>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>📍 Localização:</strong><br>
+                    Muzema (em frente ao Sítio Vitória)
+                </div>
+                <div class="info-item">
+                    <strong>🕔 Funcionamento:</strong><br>
+                    5h às 23h
+                </div>
+                <div class="info-item">
+                    <strong>📞 Contato:</strong><br>
+                    (21) 99099-4545<br>
+                    (21) 96454-1278
+                </div>
+                <div class="info-item">
+                    <strong>💳 Pagamento:</strong><br>
+                    Visa, Mastercard, Elo e Pix
+                </div>
+            </div>
+
+            <a href="https://wa.me/5521990994545?text=Olá! Gostaria de fazer um pedido pelo cardápio digital da Big Bolo!" class="whatsapp-btn">
+                📱 Fazer Pedido pelo WhatsApp
+            </a>
+        </header>
+
+        <div class="price-note">
+            💰 Clique para conferir preços e fazer seu pedido!
+        </div>
+
+        <section class="menu-section">
+            <h2>🎂 Sabores de Bolos</h2>
+            <div class="items-grid">
+                <div class="menu-item" onclick="openWhatsApp('Chocolate')">
+                    <span>Chocolate</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Mesclado')">
+                    <span>Mesclado</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Prestígio')">
+                    <span>Prestígio</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Brigadeiro')">
+                    <span>Brigadeiro</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Tradicional')">
+                    <span>Tradicional</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Fubá')">
+                    <span>Fubá</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Aipim')">
+                    <span>Aipim</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Goiabada')">
+                    <span>Goiabada</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Amendoim')">
+                    <span>Amendoim</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Laranja')">
+                    <span>Laranja</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Queijo')">
+                    <span>Queijo</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Romeu e Julieta')">
+                    <span>Romeu e Julieta</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Banana com canela')">
+                    <span>Banana com canela</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Cenoura com chocolate')">
+                    <span>Cenoura com chocolate</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Formigueiro')">
+                    <span>Formigueiro</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Milho Verde')">
+                    <span>Milho Verde</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Coco')">
+                    <span>Coco</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Coco com goiabada')">
+                    <span>Coco com goiabada</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Coco com doce de leite')">
+                    <span>Coco com doce de leite</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Coco com chocolate')">
+                    <span>Coco com chocolate</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Gotas de chocolate')">
+                    <span>Gotas de chocolate</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-section">
+            <h2>🍮 Rocambole</h2>
+            <div class="items-grid">
+                <div class="menu-item" onclick="openWhatsApp('Rocambole de Goiabada')">
+                    <span>Goiabada</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Rocambole de Chocolate')">
+                    <span>Chocolate</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Rocambole de Doce de leite')">
+                    <span>Doce de leite</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-section">
+            <h2>🥧 Bolo Mole</h2>
+            <div class="items-grid">
+                <div class="menu-item" onclick="openWhatsApp('Bolo Mole de Aipim')">
+                    <span>Aipim</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Bolo Mole de Leite')">
+                    <span>Leite</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Bolo Mole de Milho Verde')">
+                    <span>Milho Verde</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-section">
+            <h2>🥟 Salgados</h2>
+            <div class="items-grid">
+                <div class="menu-item" onclick="openWhatsApp('Coxinha')">
+                    <span>Coxinha</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Risole')">
+                    <span>Risole</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Bolinha de queijo')">
+                    <span>Bolinha de queijo</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Bolinha de carne')">
+                    <span>Bolinha de carne</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-section">
+            <h2>🍏 Tortas</h2>
+            <div class="items-grid">
+                <div class="menu-item" onclick="openWhatsApp('Torta de Banana')">
+                    <span>Banana</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Torta de Abacaxi')">
+                    <span>Abacaxi</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-section">
+            <h2>🍮 Pudim</h2>
+            <div class="items-grid">
+                <div class="menu-item" onclick="openWhatsApp('Bolo pudim')">
+                    <span>Bolo pudim</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Nega maluca')">
+                    <span>Nega maluca</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-section">
+            <h2>🍓 Mousse</h2>
+            <div class="items-grid">
+                <div class="menu-item" onclick="openWhatsApp('Mousse de Limão')">
+                    <span>Limão</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Mousse de Maracujá')">
+                    <span>Maracujá</span>
+                </div>
+                <div class="menu-item" onclick="openWhatsApp('Mousse de Morango')">
+                    <span>Morango</span>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="highlight">✨ Produção diária, sempre fresquinho!</div>
+            <div class="faith">🙏 Deus é Fiel!</div>
+        </footer>
+    </div>
+
+    <!-- Botão WhatsApp flutuante -->
+    <a href="https://wa.me/5521990994545?text=Olá! Gostaria de fazer um pedido pelo cardápio digital da Big Bolo!" class="floating-whatsapp">
+        📱
+    </a>
+
+    <script>
+        function openWhatsApp(produto) {
+            const message = `Olá! Gostaria de saber o preço e fazer um pedido de: ${produto}`;
+            const phoneNumber = '5521990994545';
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
